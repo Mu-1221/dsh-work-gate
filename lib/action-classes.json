@@ -1,0 +1,6 @@
+{
+  "irreversible": [
+    { "tool": "shell", "match": ["pwsh", "bash"] }
+  ],
+  "arg-pattern": []
+}
