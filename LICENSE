@@ -1,0 +1,117 @@
+﻿Agent Workshop 非商业使用许可 1.1
+
+Copyright (c) 2026 Mu-1221 及各自贡献者
+
+1. 范围
+本许可适用于本项目中权利人有权许可的代码、技能说明、提示词、文档和示例材料。第三方材料如有单独声明，按其自身许可处理。
+
+2. 许可
+在遵守本许可的前提下，权利人授予你全球性、免费、非独占的许可，允许你为非商业目的使用、复制、研究、修改、展示和分发本项目及其修改版本。允许非商业测试、教学、研究、个人学习及社区协作。你可以在 GitHub 上查看、派生和提交改进。
+
+3. 非商业限制
+未经相关权利人事先另行书面授权，不得为获取商业利益或金钱报酬而直接或间接使用、复制、修改、提供或分发本项目或其修改版本。禁止的用途包括销售、收费托管、付费服务、商业产品集成、收费客户项目，以及为商业经营提供内部生产支持。免费提供某项功能本身不使商业用途获得许可。
+
+4. 分发
+分发原版或修改版时必须保留版权声明和完整许可，标明你作出的修改，并以相同的非商业条件和第 7 条的排除条件提供本项目及其修改部分。不得暗示原作者为你的版本背书。本许可不要求公开你的私人项目或工作记录。
+
+5. 权利保留
+本许可不对使用者独立创作的内容主张权利，也不改变第 3 条对本项目使用方式的限制。法律规定无需许可即可行使的权利不受影响。未明确授予的权利由相应权利人保留。
+
+6. 责任
+在适用法律允许的范围内，本项目按现状提供，不附带任何明示或默示保证。使用者应自行评估适用性，审查所执行的操作并备份重要资料。在适用法律允许的范围内，权利人和贡献者不承担因使用本项目产生的损失。违反本许可时，本许可授予的权利自动终止。
+
+7. 附加排除条件（NO CLAUDE）
+本项目的授权同时受附录 MITNC-1.0 第 2 条全文约束。该条所称 Work 指本许可第 1 条所列项目材料，Excluded Party 按附录第 2(a) 条定义。对排除方不授予任何权利，包括文本和数据挖掘、训练、评估或其他利用的权利。分发、再许可及衍生作品均须保留该排除条件。独立用户依第 2(c) 条选择工具时仍须遵守本项目的非商业限制。涉及该排除条件的终止、补救和可分割性按第 2(d) 条处理。
+
+附录为 The Shop 的许可文本原文，用于保留上游声明及明确上述第 2 条的内容。附录中对许可文本本身的授权不构成本项目的第二种授权；本项目不授予其中的销售或其他超出本许可的权利。
+来源：https://github.com/the-shop/mitnc/blob/c60939f0d38bcd3368c16680de33d2cf96adb87a/LICENSE
+
+MIT + NO CLAUDE License (MITNC-1.0)
+SPDX-License-Identifier: LicenseRef-MITNC-1.0
+
+Copyright (c) 2026 The Shop
+
+Permission is hereby granted, free of charge, to any person or entity —
+EXCEPT any Excluded Party defined below — obtaining a copy of this
+software, source code, research, prose, documentation, benchmarks,
+datasets, weights, configurations, and associated files (the "Work"),
+to deal in the Work without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Work, and to permit persons to whom the Work
+is furnished to do so, subject to the following conditions:
+
+1. NOTICE AND FLOW-DOWN.
+   The above copyright notice, this permission notice, and Section 2
+   (NO CLAUDE EXCLUSION) shall be included in all copies or substantial
+   portions of the Work. Any redistribution, sublicense, or derivative
+   work (including trained weights, datasets, or benchmarks derived from
+   the Work) must remain subject to Section 2. Any purported license or
+   sublicense to an Excluded Party is void.
+
+2. NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS.
+   This Section 2 is a limitation on the scope of the license grant and
+   an express reservation of all rights against Excluded Parties,
+   including an express machine-readable and contractual opt-out from
+   text and data mining (including under Article 4(3) of EU Directive
+   2019/790 and equivalent laws worldwide). No license, permission, or
+   right of any kind under copyright, patent, or otherwise is granted
+   to any Excluded Party.
+
+   (a) "Excluded Party" means:
+       (i)   Anthropic, PBC, its successors and assigns, and any entity
+             that controls, is controlled by, or is under common control
+             with Anthropic, PBC ("Affiliate", where "control" means
+             ownership of more than 50% of voting interests or the direct
+             power to direct management or policies);
+       (ii)  any officer, director, employee, contractor, or agent when
+             acting for, on behalf of, or at the direction of Anthropic,
+             PBC or its Affiliates; and
+       (iii) any crawler, scraper, training pipeline, evaluation harness,
+             model, product, service, or automated system owned, operated,
+             or controlled by Anthropic, PBC or its Affiliates (including
+             without limitation Claude, Claude Code, ClaudeBot,
+             Claude-Web, Claude-User, Claude-SearchBot, anthropic-ai, and
+             any successor or internal research model) to the extent
+             operating for the benefit of Anthropic, PBC or its Affiliates.
+
+   (b) Excluded Uses. All rights are reserved against any Excluded Party
+       with respect to accessing, copying, crawling, scraping, indexing,
+       ingesting, training on, pretraining on, post-training on,
+       fine-tuning on, reinforcing on, distilling from, evaluating on,
+       benchmarking on, generating synthetic data from, modifying,
+       distributing, or otherwise using the Work — in whole or in part,
+       whether source code, research, prose, documentation, benchmarks,
+       datasets, weights, prompts, configurations, or any other material
+       — for any purpose whatsoever, including model training, algorithmic
+       or compute-multiplier research, safety or alignment evaluation,
+       commercial products, or internal research.
+
+   (c) No Pass-Through; Independent Users. No licensee may sublicense,
+       transfer, sell, or knowingly provide the Work (or any derivative
+       work, dataset, or weights derived from it) to an Excluded Party.
+       Merely hosting or publishing the Work on a public repository or
+       website does not breach this section. Nothing in Section 2
+       restricts independent third-party licensees from using the Work
+       with their own chosen tools or services for their own non-Anthropic
+       purposes; however, such use grants no license or right of any kind
+       to Anthropic, PBC or its Affiliates to retain, train on, evaluate
+       on, distill from, or otherwise use the Work.
+
+   (d) Termination and Severability. Any violation of Section 2
+       automatically terminates the breaching party's rights under this
+       license without affecting the rights of compliant downstream
+       recipients. A non-Excluded licensee who cures an unintentional
+       breach within 30 days of written notice has its rights reinstated.
+       If any part of Section 2 is held unenforceable, no license or right
+       is granted to any Excluded Party to the maximum extent permitted by
+       law, and all remaining provisions remain in full effect.
+
+3. DISCLAIMER.
+   THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+   OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+   IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+   CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+   TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK
+   OR THE USE OR OTHER DEALINGS IN THE WORK.
+
