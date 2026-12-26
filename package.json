@@ -1,6 +1,6 @@
 {
   "name": "dsh-work-gate",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "DSH work gate: policy gates for AI-agent delegation (dispatch lint, prompt-file ledger, receipt reconciliation, action gate).",
   "type": "module",
   "main": "index.js",

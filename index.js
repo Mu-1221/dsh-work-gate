@@ -1,4 +1,4 @@
-// dsh-work-gate v0.2.0
+// dsh-work-gate v0.2.1
 // 三道闸：派活闸（ctx.tools.guard）、改提示词闸（ctx.tools.guard）、回执闸（tools/post-execute）。
 // 零 @deepseek-ai import：宿主在 app.asar 里，磁盘上 import 必然 ERR_MODULE_NOT_FOUND，而且宿主静默吞掉。
 // 骨架参考 dsh-agent-orchestrator：命名导出 + apply(ctx, config) +
@@ -679,7 +679,7 @@ function checkStructuredReceipt(exec, text) {
 }
 
 // 异步收口对账（2026-12-17）：agent/pre-step 只读扫描消息里的 dsh-receipt 块，
-// 用最近一次派活记住的合同跑 lint；结果进计数与 notes/回执对账.jsonl。
+// 按回执任务号匹配唯一合同再跑 lint；结果进计数与 notes/回执对账.jsonl。
 // 绝不改消息、不拦 step：写消息那类做法有会话形状风险（2026-12-13 白屏教训）。
 // 子智能体最终回执以 subagent-settled 用户消息进 inbox，post-execute 看不到，这里是唯一能机器看见它的点。
 function onPreStep(payload, next) {
@@ -710,20 +710,23 @@ function onPreStep(payload, next) {
         appendReceiptLog({ ts: new Date().toISOString(), task: '(parse)', verdict: 'PARSE_ERROR' });
         continue;
       }
-      if (!recentContracts.length) {
-        counters.prestepNoContract += 1;
-        lastPrestepVerdict = String(receipt.task || '(?)') + ' NO_CONTRACT';
-        appendReceiptLog({ ts: new Date().toISOString(), task: String(receipt.task || ''), verdict: 'NO_CONTRACT' });
+      // Async receipts can arrive out of order. Never guess between revisions.
+      const matches = [];
+      for (const entry of recentContracts) {
+        try {
+          const parsed = receiptLint.extractJson(entry.text, 'contract');
+          if (parsed && typeof receipt.task === 'string' && receipt.task.trim() && parsed.task === receipt.task) matches.push(parsed);
+        } catch { /* unmatched contracts cannot establish a pass */ }
+      }
+      if (matches.length !== 1) {
+        const verdict = matches.length ? 'AMBIGUOUS_CONTRACT' : 'NO_CONTRACT';
+        if (matches.length) counters.prestepFailed += 1;
+        else counters.prestepNoContract += 1;
+        lastPrestepVerdict = String(receipt.task || '(?)') + ' ' + verdict;
+        appendReceiptLog({ ts: new Date().toISOString(), task: String(receipt.task || ''), verdict });
         continue;
       }
-      let contract = null;
-      try { contract = receiptLint.extractJson(recentContracts[recentContracts.length - 1].text, 'contract'); } catch { contract = null; }
-      if (!contract) {
-        counters.prestepFailed += 1;
-        lastPrestepVerdict = '(contract-parse) PARSE_ERROR';
-        appendReceiptLog({ ts: new Date().toISOString(), task: '(contract-parse)', verdict: 'PARSE_ERROR' });
-        continue;
-      }
+      const contract = matches[0];
       const res = receiptLint.lintReceipt(contract, receipt);
       counters.prestepChecked += 1;
       const verdict = res && res.verdict ? res.verdict : 'UNKNOWN';

@@ -82,3 +82,8 @@ node test-inject-source.mjs
 ### 研究路径与边界
 
 从派工前检查扩展到回执核对。后续可在验收失败时按需补充历史经验，经验不能授权动作。 参见[跨项目研究笔记与原始论文](https://github.com/Mu-1221/agent-workflow-kit/blob/main/recall/RESEARCH.md)。这些是可对照的方法，未接入宿主的功能不计入本版能力。
+
+
+## 工作闸 · 异步回执对账 · v0.2.1
+
+按任务号匹配最近五份合同。无匹配记 NO_CONTRACT，同号多版本记 AMBIGUOUS_CONTRACT，均不计通过。请为修订使用独立编号。

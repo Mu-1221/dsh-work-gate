@@ -65,6 +65,18 @@ const r6 = pre(payload('bad\n<!-- dsh-receipt:begin -->\n{broken json\n<!-- dsh-
 ok(r6 === 'NEXT', '坏 JSON 照样 forward');
 ok(logLines()[logLines().length - 1].includes('PARSE_ERROR'), 'PARSE_ERROR 记账');
 
+function dispatchVariant(id, from, to) {
+  guardFn({...exec, callId:id, arguments:{...exec.arguments,prompt:exec.arguments.prompt.replace(from,to)}});
+}
+dispatchVariant('second','T-PS-1','T-PS-2');
+pre(payload(receipt(0,'SMOKE_OK delayed')),()=> 'NEXT');
+ok(JSON.parse(logLines().at(-1)).verdict==='PASS','迟到回执按任务号找合同');
+pre(payload(receipt(0,'SMOKE_OK unknown').replace('T-PS-1','T-MISSING')),()=> 'NEXT');
+ok(JSON.parse(logLines().at(-1)).verdict==='NO_CONTRACT','未命中不借用其他合同');
+dispatchVariant('revision','"goal":"smoke"','"goal":"other"');
+pre(payload(receipt(0,'SMOKE_OK ambiguous')),()=> 'NEXT');
+ok(JSON.parse(logLines().at(-1)).verdict==='AMBIGUOUS_CONTRACT','同号多版本转人工');
+
 // 7. 状态工具露出
 const st = a.registered[0];
 const v = await st.execute();
